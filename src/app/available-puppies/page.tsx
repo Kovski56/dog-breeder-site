@@ -10,10 +10,10 @@ export const metadata: Metadata = {
 
 const puppies = [
   {
-    key: "blossom-1",
-    src: "/images/puppies/blossom-1.jpg",
-    alt: "Blossom, a red Australian Labradoodle puppy sitting on a wooden tray by the fireplace in a Santa hat and pink bow",
-    position: "50% 0%",
+    key: "blossom-3",
+    src: "/images/puppies/blossom-3.jpg",
+    alt: "Blossom, a red Australian Labradoodle puppy sitting by the fireplace wearing a pink bow",
+    position: "50% 50%",
   },
   {
     key: "blossom-2",
