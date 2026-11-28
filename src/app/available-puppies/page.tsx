@@ -3,21 +3,29 @@ import Image from "next/image";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Available Puppies",
+  title: "Meet Blossom!",
   description:
-    "Meet the available Australian Labradoodle puppies from Lily's Labradoodles — available now.",
+    "Meet Blossom, an available Australian Labradoodle puppy from Lily's Labradoodles.",
 };
 
 const puppies = [
   {
-    name: "Ms Pinky",
-    src: "/images/puppies/ms-pinky.jpg",
-    alt: "Ms Pinky, a deep red multigenerational Australian Labradoodle puppy in a pink collar, estimated adult size 25–28 lbs, parents OFA cleared",
+    key: "blossom-1",
+    src: "/images/puppies/blossom-1.jpg",
+    alt: "Blossom, a red Australian Labradoodle puppy sitting on a wooden tray by the fireplace in a Santa hat and pink bow",
+    position: "50% 0%",
   },
   {
-    name: "Blossom",
-    src: "/images/puppies/blossom.jpg",
-    alt: "Blossom, a red multigenerational Australian Labradoodle puppy lying on a fuzzy blanket, estimated adult size 25–30 lbs, parents OFA cleared",
+    key: "blossom-2",
+    src: "/images/puppies/blossom-2.jpg",
+    alt: "Blossom, a red Australian Labradoodle puppy with her head tilted, wearing a Santa hat and pink bow",
+    position: "50% 40%",
+  },
+  {
+    key: "ms-pinky",
+    src: "/images/puppies/ms-pinky.jpg",
+    alt: "Ms Pinky, a deep red multigenerational Australian Labradoodle puppy in a pink collar, estimated adult size 25–28 lbs, parents OFA cleared",
+    position: "50% 50%",
   },
 ];
 
@@ -35,7 +43,7 @@ export default function AvailablePuppiesPage() {
       {/* Hero */}
       <section className="bg-main-green-dark py-14 text-center">
         <h1 className="text-5xl font-bold text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.4)]">
-          Available Puppies
+          Meet Blossom!
         </h1>
         <p className="mx-auto mt-3 max-w-xl px-6 text-xl font-bold text-white/90">
           Meet the wonderful puppies from Ruby &amp; Roo&apos;s litter, available now.
@@ -79,11 +87,11 @@ export default function AvailablePuppiesPage() {
             Meet the Puppies
           </h2>
 
-          <div className="mx-auto mt-10 grid max-w-4xl gap-8 sm:grid-cols-2">
+          <div className="mx-auto mt-10 flex max-w-4xl flex-wrap justify-center gap-8">
             {puppies.map((puppy) => (
               <div
-                key={puppy.name}
-                className="relative aspect-[4/5] overflow-hidden rounded-2xl shadow-md ring-1 ring-black/5"
+                key={puppy.key}
+                className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl shadow-md ring-1 ring-black/5 sm:w-[calc(50%-1rem)]"
               >
                 <Image
                   src={puppy.src}
@@ -91,6 +99,7 @@ export default function AvailablePuppiesPage() {
                   fill
                   sizes="(min-width: 1024px) 432px, (min-width: 640px) 45vw, 100vw"
                   className="object-cover"
+                  style={{ objectPosition: puppy.position }}
                 />
               </div>
             ))}
