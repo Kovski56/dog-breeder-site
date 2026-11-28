@@ -21,12 +21,6 @@ const puppies = [
     alt: "Blossom, a red Australian Labradoodle puppy with her head tilted, wearing a Santa hat and pink bow",
     position: "50% 40%",
   },
-  {
-    key: "ms-pinky",
-    src: "/images/puppies/ms-pinky.jpg",
-    alt: "Ms Pinky, a deep red multigenerational Australian Labradoodle puppy in a pink collar, estimated adult size 25–28 lbs, parents OFA cleared",
-    position: "50% 50%",
-  },
 ];
 
 const litterDetails = [
@@ -46,7 +40,7 @@ export default function AvailablePuppiesPage() {
           Meet Blossom!
         </h1>
         <p className="mx-auto mt-3 max-w-xl px-6 text-xl font-bold text-white/90">
-          Meet the wonderful puppies from Ruby &amp; Roo&apos;s litter, available now.
+          From Ruby &amp; Roo&apos;s litter, available now.
         </p>
       </section>
 
@@ -84,7 +78,7 @@ export default function AvailablePuppiesPage() {
       <section className="bg-brand-muted/30">
         <div className="mx-auto w-full max-w-5xl px-6 py-16">
           <h2 className="text-center text-3xl font-bold tracking-tight text-brand">
-            Meet the Puppies
+            Photos of Blossom
           </h2>
 
           <div className="mx-auto mt-10 flex max-w-4xl flex-wrap justify-center gap-8">
