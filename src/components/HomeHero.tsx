@@ -33,7 +33,7 @@ export default function HomeHero() {
         <div aria-hidden="true" className="h-[360px] md:h-[max(428px,calc(10vw_+_290px))]" />
 
         {/* The puppies' wagon, cut out and parked on the road */}
-        <figure className="relative w-[240px] md:w-[325px]">
+        <figure className="relative w-[280px] md:w-[390px]">
           <div
             aria-hidden="true"
             className="absolute inset-x-[5%] -bottom-1 h-[14%] rounded-[50%] bg-black/50 blur-md"
@@ -43,7 +43,7 @@ export default function HomeHero() {
             alt="Australian Labradoodle puppies peeking out of a red wagon"
             width={900}
             height={590}
-            sizes="(min-width: 768px) 325px, 240px"
+            sizes="(min-width: 768px) 390px, 280px"
             className="relative h-auto w-full"
           />
         </figure>
