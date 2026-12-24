@@ -65,7 +65,7 @@ const navItems: NavItem[] = [
 ];
 
 export default function SiteHeader() {
-  // On the home page the header floats over the hero scene, which carries the logo.
+  // On the home page the header floats over the hero scene.
   const isHome = usePathname() === "/";
   const navText = isHome
     ? "text-white [text-shadow:0_1px_4px_rgba(0,0,0,0.7)] hover:text-light-yellow"
@@ -88,7 +88,7 @@ export default function SiteHeader() {
     >
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-3">
         {/* Logo */}
-        <Link href="/" className={`flex shrink-0 items-center ${isHome ? "invisible" : ""}`}>
+        <Link href="/" className="flex shrink-0 items-center">
           <Image
             src="/images/logo.png"
             alt="Lily's Labradoodles"
