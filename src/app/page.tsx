@@ -1,59 +1,13 @@
 import Image from "next/image";
-import Link from "next/link";
-import { badges, site } from "@/lib/site";
+import { badges } from "@/lib/site";
 import GalleryCarousel from "@/components/GalleryCarousel";
+import HomeHero from "@/components/HomeHero";
 import ReviewsCarousel from "@/components/ReviewsCarousel";
 
 export default function Home() {
   return (
     <main className="flex-1">
-      {/* Hero */}
-      <section className="bg-main-green-dark">
-        <div className="grid w-full items-center md:grid-cols-2">
-          <div className="min-w-0 px-4 py-16 text-center sm:px-10 md:py-24 md:pl-20 md:pr-6 md:text-right">
-            <h1 className="text-[clamp(38px,7vw,104px)] font-bold leading-[0.95] tracking-tight text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]">
-              {site.breed}
-            </h1>
-            <p className="mt-3 font-handwriting text-[clamp(22px,5.5vw,72px)] font-bold tracking-normal text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.5)]">
-              From Our Home To Yours!
-            </p>
-            <div className="mt-10 flex justify-center md:justify-end">
-              <Link
-                href="/inquiries"
-                className="relative flex h-24 w-[90%] items-center justify-center transition-transform hover:scale-[1.03] md:h-36 md:w-[26rem]"
-              >
-                {/* Client-provided leaf SVG (leaf.svg). Stretches to fill the
-                    button box. */}
-                <svg
-                  viewBox="0 0 754 339"
-                  preserveAspectRatio="none"
-                  aria-hidden="true"
-                  className="absolute inset-0 h-full w-full [filter:drop-shadow(0_6px_7px_rgba(0,0,0,0.25))]"
-                >
-                  <path
-                    d="M 10 154 C 42 87, 121 45, 214 34 C 315 21, 395 45, 487 88 C 575 129, 673 163, 742 155 C 698 197, 624 239, 545 270 C 457 304, 374 312, 300 298 C 221 283, 168 247, 119 199 C 76 158, 41 145, 10 154 Z"
-                    style={{ fill: "var(--deep-olive)" }}
-                  />
-                </svg>
-                <span className="relative z-10 whitespace-nowrap text-[1.35rem] font-bold text-white md:text-[1.7rem]">
-                  Apply To Adopt
-                </span>
-              </Link>
-            </div>
-          </div>
-
-          <div className="flex min-w-0 items-end justify-center md:justify-start">
-            <Image
-              src="/images/hero-doodle.png"
-              alt="A happy Australian Labradoodle"
-              width={700}
-              height={1120}
-              priority
-              className="h-auto w-auto max-h-[28rem] max-w-full object-contain drop-shadow-xl md:max-h-[90vh] md:translate-x-[40px]"
-            />
-          </div>
-        </div>
-      </section>
+      <HomeHero />
 
       {/* About */}
       <section className="mx-auto w-full max-w-6xl px-6 py-20">

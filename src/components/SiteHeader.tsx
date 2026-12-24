@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 type NavChild = {
@@ -64,6 +65,11 @@ const navItems: NavItem[] = [
 ];
 
 export default function SiteHeader() {
+  // On the home page the header floats over the hero scene, which carries the logo.
+  const isHome = usePathname() === "/";
+  const navText = isHome
+    ? "text-white [text-shadow:0_1px_4px_rgba(0,0,0,0.7)] hover:text-light-yellow"
+    : "text-foreground hover:text-brand";
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
   const [desktopOpen, setDesktopOpen] = useState<string | null>(null);
@@ -73,10 +79,16 @@ export default function SiteHeader() {
   }
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-black/5 bg-white">
+    <header
+      className={
+        isHome
+          ? "absolute inset-x-0 top-0 z-50 w-full"
+          : "sticky top-0 z-50 w-full border-b border-black/5 bg-white"
+      }
+    >
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-3">
         {/* Logo */}
-        <Link href="/" className="flex shrink-0 items-center">
+        <Link href="/" className={`flex shrink-0 items-center ${isHome ? "invisible" : ""}`}>
           <Image
             src="/images/logo.png"
             alt="Lily's Labradoodles"
@@ -97,7 +109,7 @@ export default function SiteHeader() {
                 onMouseEnter={() => setDesktopOpen(item.label)}
                 onMouseLeave={() => setDesktopOpen(null)}
               >
-                <button className="flex items-center gap-1 rounded px-3 py-2 text-sm text-foreground transition-colors hover:text-brand">
+                <button className={`flex items-center gap-1 rounded px-3 py-2 text-sm transition-colors ${navText}`}>
                   {item.label}
                   <span className="text-xs">▾</span>
                 </button>
@@ -145,7 +157,7 @@ export default function SiteHeader() {
               <Link
                 key={item.href}
                 href={item.href!}
-                className="rounded px-3 py-2 text-sm text-foreground transition-colors hover:text-brand"
+                className={`rounded px-3 py-2 text-sm transition-colors ${navText}`}
               >
                 {item.label}
               </Link>
@@ -155,7 +167,7 @@ export default function SiteHeader() {
 
         {/* Hamburger button */}
         <button
-          className="flex items-center justify-center rounded p-2 text-2xl text-foreground transition-colors hover:text-brand lg:hidden"
+          className={`flex items-center justify-center rounded p-2 text-2xl transition-colors lg:hidden ${navText}`}
           aria-label="Toggle menu"
           onClick={() => {
             setMobileOpen((prev) => !prev);

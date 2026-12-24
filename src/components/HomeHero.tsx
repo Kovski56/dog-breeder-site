@@ -1,0 +1,72 @@
+﻿import Image from "next/image";
+import Link from "next/link";
+import { site } from "@/lib/site";
+
+export default function HomeHero() {
+  return (
+    <section className="relative isolate overflow-hidden">
+      {/* Country road leading to the Lily's Labradoodles home */}
+      <Image
+        src="/images/hero-road-10.webp"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="-z-20 object-cover [object-position:53%_40%]"
+      />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/15 via-transparent to-black/25" />
+
+      <div className="relative mx-auto flex w-full max-w-2xl flex-col items-center px-6 pb-10 pt-28 text-center md:pt-32">
+        <h1 className="text-[clamp(38px,8vw,92px)] font-bold leading-[0.95] tracking-tight text-white [text-shadow:0_2px_10px_rgba(0,0,0,0.55)]">
+          {site.breed}
+        </h1>
+
+        {/* Room for the house at the top of the road */}
+        <div aria-hidden="true" className="h-[270px] md:h-[300px]" />
+
+        <p className="rounded-2xl bg-white/90 px-6 py-2 font-handwriting text-[clamp(30px,7vw,56px)] font-bold leading-tight text-brand shadow-md">
+          From Our Home To Yours!
+        </p>
+
+        <figure className="mt-7 w-full max-w-[340px] -rotate-1 overflow-hidden rounded-[2rem] border-[6px] border-white bg-white shadow-xl md:max-w-sm">
+          <Image
+            src="/images/hero-puppies.jpg"
+            alt="Six Australian Labradoodle puppies peeking out of a red wagon"
+            width={1600}
+            height={1242}
+            sizes="(min-width: 768px) 384px, 340px"
+            className="h-auto w-full"
+          />
+        </figure>
+
+        <Link
+          href="/inquiries"
+          className="relative mt-6 flex h-20 w-[18rem] items-center justify-center transition-transform hover:scale-[1.03] md:h-24 md:w-[20rem]"
+        >
+          <svg
+            viewBox="0 0 754 339"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            className="absolute inset-0 h-full w-full [filter:drop-shadow(0_6px_7px_rgba(0,0,0,0.35))]"
+          >
+            <path
+              d="M 10 154 C 42 87, 121 45, 214 34 C 315 21, 395 45, 487 88 C 575 129, 673 163, 742 155 C 698 197, 624 239, 545 270 C 457 304, 374 312, 300 298 C 221 283, 168 247, 119 199 C 76 158, 41 145, 10 154 Z"
+              style={{ fill: "var(--deep-olive)" }}
+            />
+          </svg>
+          <span className="relative z-10 whitespace-nowrap text-[1.3rem] font-bold text-white md:text-[1.6rem]">
+            Apply To Adopt
+          </span>
+        </Link>
+
+        <Image
+          src="/images/logo.png"
+          alt={site.name}
+          width={320}
+          height={128}
+          className="mt-4 h-24 w-auto object-contain"
+        />
+      </div>
+    </section>
+  );
+}
