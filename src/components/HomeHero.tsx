@@ -1,4 +1,4 @@
-﻿import Image from "next/image";
+import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site";
 
@@ -25,14 +25,14 @@ export default function HomeHero() {
         </h1>
 
         {/* Room for the house at the top of the road */}
-        <div aria-hidden="true" className="h-[246px] md:h-[278px]" />
+        <div aria-hidden="true" className="h-[220px] md:h-[234px]" />
 
         <p className="px-6 py-2 font-handwriting text-[clamp(30px,7vw,56px)] font-bold leading-tight text-white [text-shadow:0_2px_4px_rgba(0,0,0,0.85),0_0_16px_rgba(0,0,0,0.6)]">
           From Our Home To Yours!
         </p>
 
         {/* The puppies' wagon, cut out and parked on the road */}
-        <figure className="relative mt-16 w-[240px] md:w-[325px]">
+        <figure className="relative mt-[86px] w-[240px] md:mt-[108px] md:w-[325px]">
           <div
             aria-hidden="true"
             className="absolute inset-x-[5%] -bottom-1 h-[14%] rounded-[50%] bg-black/50 blur-md"
