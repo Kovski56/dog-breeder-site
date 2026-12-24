@@ -20,7 +20,7 @@ const navItems: NavItem[] = [
   {
     label: "Puppies",
     children: [
-      { label: "Meet Blossom!", href: "/available-puppies" },
+      { label: "Planned Litters", href: "/planned-litters" },
       { label: "Apply To Adopt", href: "/inquiries" },
       { label: "Litter Sign Up", href: "/litter-sign-up" },
     ],
