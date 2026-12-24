@@ -6,14 +6,17 @@ export default function HomeHero() {
   return (
     <section className="relative isolate overflow-hidden">
       {/* Country road leading to the Lily's Labradoodles home */}
-      <Image
-        src="/images/hero-road-10.webp"
-        alt=""
-        fill
-        priority
-        sizes="100vw"
-        className="-z-20 object-cover [object-position:53%_40%]"
-      />
+      {/* Shifted on wider screens so the road runs down the middle */}
+      <div className="absolute inset-y-0 left-0 right-0 -z-20 min-[640px]:-left-[13%]">
+        <Image
+          src="/images/hero-road-11.webp"
+          alt=""
+          fill
+          priority
+          sizes="(min-width: 640px) 115vw, 100vw"
+          className="object-cover [object-position:68%_36%] min-[560px]:[object-position:100%_36%] min-[640px]:[object-position:50%_34%]"
+        />
+      </div>
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/15 via-transparent to-black/25" />
 
       <div className="relative mx-auto flex w-full max-w-2xl flex-col items-center px-6 pb-10 pt-28 text-center md:pt-32">
@@ -22,20 +25,25 @@ export default function HomeHero() {
         </h1>
 
         {/* Room for the house at the top of the road */}
-        <div aria-hidden="true" className="h-[270px] md:h-[300px]" />
+        <div aria-hidden="true" className="h-[246px] md:h-[278px]" />
 
-        <p className="rounded-2xl bg-white/90 px-6 py-2 font-handwriting text-[clamp(30px,7vw,56px)] font-bold leading-tight text-brand shadow-md">
+        <p className="px-6 py-2 font-handwriting text-[clamp(30px,7vw,56px)] font-bold leading-tight text-white [text-shadow:0_2px_4px_rgba(0,0,0,0.85),0_0_16px_rgba(0,0,0,0.6)]">
           From Our Home To Yours!
         </p>
 
-        <figure className="mt-7 w-full max-w-[340px] -rotate-1 overflow-hidden rounded-[2rem] border-[6px] border-white bg-white shadow-xl md:max-w-sm">
+        {/* The puppies' wagon, cut out and parked on the road */}
+        <figure className="relative mt-16 w-[240px] md:w-[325px]">
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-[5%] -bottom-1 h-[14%] rounded-[50%] bg-black/50 blur-md"
+          />
           <Image
-            src="/images/hero-puppies.jpg"
-            alt="Six Australian Labradoodle puppies peeking out of a red wagon"
-            width={1600}
-            height={1242}
-            sizes="(min-width: 768px) 384px, 340px"
-            className="h-auto w-full"
+            src="/images/hero-puppies-cutout.png"
+            alt="Australian Labradoodle puppies peeking out of a red wagon"
+            width={900}
+            height={590}
+            sizes="(min-width: 768px) 325px, 240px"
+            className="relative h-auto w-full"
           />
         </figure>
 
